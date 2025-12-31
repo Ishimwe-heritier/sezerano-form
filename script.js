@@ -1,45 +1,29 @@
 const form = document.getElementById("regForm");
+const extraFields = document.getElementById("extraFields");
+const addFieldBtn = document.getElementById("addFieldBtn");
 
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
+function validateInput(id, errorId, message, condition) {
+    const input = document.getElementById(id);
+    const error = document.getElementById(errorId);
 
-    let isValid = true;
+    input.addEventListener("input", () => {
+        if (condition(input.value)) {
+            error.textContent = "";
+        } else {
+            error.textContent = message;
+        }
+    });
+}
 
-    const name = document.getElementById("name");
-    const email = document.getElementById("email");
-    const phone = document.getElementById("phone");
-    const password = document.getElementById("password");
-    const confirmPass = document.getElementById("confirmPass");
+validateInput("name", "nameError", "Name required", v => v.trim() !== "");
+validateInput("email", "emailError", "Invalid email", v => v.includes("@"));
+validateInput("course", "courseError", "Select a course", v => v !== "");
 
-    document.querySelectorAll(".error").forEach(el => el.textContent = "");
+addFieldBtn.addEventListener("click", () => {
+    const newField = document.createElement("input");
+    newField.type = "text";
+    newField.placeholder = "Enter phone number";
+    newField.id = "phone";
 
-    if (name.value.trim() === "") {
-        name.nextElementSibling.textContent = "Name required";
-        isValid = false;
-    }
-
-    const emailPattern = /\S+@\S+\.\S+/;
-    if (!emailPattern.test(email.value)) {
-        email.nextElementSibling.textContent = "Invalid email";
-        isValid = false;
-    }
-
-    if (phone.value.length < 10 || isNaN(phone.value)) {
-        phone.nextElementSibling.textContent = "Invalid phone";
-        isValid = false;
-    }
-
-    if (password.value.length < 6) {
-        password.nextElementSibling.textContent = "Min 6 characters";
-        isValid = false;
-    }
-
-    if (password.value !== confirmPass.value) {
-        confirmPass.nextElementSibling.textContent = "Passwords don't match";
-        isValid = false;
-    }
-
-    if (isValid) {
-        alert("Form submitted successfully!");
-    }
+    extraFields.appendChild(newField);
 });

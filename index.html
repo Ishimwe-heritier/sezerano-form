@@ -1,49 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration Form</title>
+    <title>Sezerano Registration</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <form id="regForm">
-            <h2>Student Registration</h2>
+    <form id="regForm">
+        <h2>Student Registration</h2>
 
-            <div class="input-box">
-                <label>Full Name</label>
-                <input type="text" id="name" placeholder="Enter your name">
-                <small class="error"></small>
-            </div>
+        <input type="text" id="name" placeholder="Enter name">
+        <small class="error" id="nameError"></small>
 
-            <div class="input-box">
-                <label>Email</label>
-                <input type="text" id="email" placeholder="Enter your email">
-                <small class="error"></small>
-            </div>
+        <input type="email" id="email" placeholder="Enter email">
+        <small class="error" id="emailError"></small>
 
-            <div class="input-box">
-                <label>Phone Number</label>
-                <input type="text" id="phone" placeholder="Enter phone number">
-                <small class="error"></small>
-            </div>
+        <select id="course">
+            <option value="">Select course</option>
+            <option>Web Dev</option>
+            <option>Music</option>
+            <option>Photography</option>
+        </select>
+        <small class="error" id="courseError"></small>
 
-            <div class="input-box">
-                <label>Password</label>
-                <input type="password" id="password" placeholder="Create password">
-                <small class="error"></small>
-            </div>
+        <div id="extraFields"></div>
 
-            <div class="input-box">
-                <label>Confirm Password</label>
-                <input type="password" id="confirmPass" placeholder="Confirm password">
-                <small class="error"></small>
-            </div>
-
-            <button type="submit">Register</button>
-        </form>
-    </div>
+        <button type="button" id="addFieldBtn">Add Phone Field</button>
+        <button type="submit">Submit</button>
+    </form>
 
     <script src="script.js"></script>
 </body>
