@@ -1,29 +1,32 @@
-const form = document.getElementById("regForm");
-const extraFields = document.getElementById("extraFields");
-const addFieldBtn = document.getElementById("addFieldBtn");
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-function validateInput(id, errorId, message, condition) {
-    const input = document.getElementById(id);
-    const error = document.getElementById(errorId);
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const course = document.getElementById("course").value;
 
-    input.addEventListener("input", () => {
-        if (condition(input.value)) {
-            error.textContent = "";
-        } else {
-            error.textContent = message;
-        }
+    if (!name || !email || !course) return;
+
+    const studentData = { name, email, course };
+
+    let stored = JSON.parse(localStorage.getItem("students") || "[]");
+    stored.push(studentData);
+    localStorage.setItem("students", JSON.stringify(stored));
+
+    displayStudents();
+});
+
+function displayStudents() {
+    const listDiv = document.getElementById("studentList") || document.createElement("div");
+    listDiv.id = "studentList";
+    listDiv.innerHTML = "<h3>Submitted Students:</h3>";
+
+    const students = JSON.parse(localStorage.getItem("students") || "[]");
+    students.forEach((s, i) => {
+        listDiv.innerHTML += `<p>${i+1}. ${s.name} - ${s.email} - ${s.course}</p>`;
     });
+
+    form.after(listDiv);
 }
 
-validateInput("name", "nameError", "Name required", v => v.trim() !== "");
-validateInput("email", "emailError", "Invalid email", v => v.includes("@"));
-validateInput("course", "courseError", "Select a course", v => v !== "");
-
-addFieldBtn.addEventListener("click", () => {
-    const newField = document.createElement("input");
-    newField.type = "text";
-    newField.placeholder = "Enter phone number";
-    newField.id = "phone";
-
-    extraFields.appendChild(newField);
-});
+displayStudents();
